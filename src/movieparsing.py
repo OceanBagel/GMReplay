@@ -382,9 +382,25 @@ def inputsToRecording(inputColumnsList, keyCodesList, inputFormatMovieData):
         mouseY = 0
 
         # Start with the keypresses/button presses, separate them later
-        for index in range(len(keyCodesList)):
-            # Convert from names to numbers
-            thisElement = next(key for key, value in c.VK_NAMES.items() if value == row[index])
+
+for index in range(len(keyCodesList)):
+    # Convert from names to numbers
+    input_name = row[index]
+
+    # Empty cells mean no key is pressed
+    if input_name == "":
+        continue
+
+    thisElement = next(
+        (key for key, value in c.VK_NAMES.items()
+         if value == input_name),
+        None
+    )
+
+    # Ignore unknown input names safely
+    if thisElement is None:
+        print("WARNING: Unknown input name:", input_name)
+        continue
             if thisElement != 0:
                 if thisElement in (160, 161):  # Shift
                     keyButtonDown += [16]
